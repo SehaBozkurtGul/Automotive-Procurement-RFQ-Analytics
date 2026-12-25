@@ -10,21 +10,13 @@ This project demonstrates an end-to-end procurement analytics workflow using a *
 
 ## Project Scope
 
-The analysis covers:
-- Purchase requisitions and requisition items
-- Request for Quotation (RFQ) headers and items
-- Supplier quotations and quoted item details
-- Purchase orders and purchase order items
-- Supplier master data and supplier evaluations
-- Material master data and vehicle models
-- Supplier delivery performance using simulated actual delivery dates
+The analysis covers purchase requisitions, RFQs, supplier quotations, purchase orders, supplier master data, supplier evaluations, materials, vehicle models, and simulated delivery performance.
 
 ## Tools
 
 - Microsoft SQL Server 2025 Express
-- SQL
+- SQL and DAX
 - Microsoft Power BI
-- DAX
 - GitHub
 
 ## Repository Structure
@@ -39,6 +31,7 @@ The analysis covers:
 │   ├── 05_Supplier_Performance.sql
 │   └── 06_Supplier_Evaluation.sql
 ├── PowerBI/
+│   ├── auto_analytics.pbix
 │   └── README.md
 ├── Project_Report.md
 └── README.md
@@ -46,13 +39,7 @@ The analysis covers:
 
 ## SQL Analysis
 
-The SQL folder contains scripts for:
-1. Data overview and high-level summaries
-2. Data quality checks, including duplicate and relationship checks
-3. RFQ and supplier quotation analysis
-4. Purchase order and requisition analysis
-5. Supplier delivery performance
-6. Supplier evaluation scores
+The six SQL scripts cover data overview, data quality checks, RFQ and quotation analysis, purchase order analysis, supplier delivery performance, and supplier evaluation.
 
 ## Power BI Report
 
@@ -60,8 +47,7 @@ The report contains three pages:
 
 ### 1. RFQ Overview
 - Total RFQs, submitted quote responses, no-bid responses, and late responses
-- RFQ status distribution
-- Supplier response overview
+- RFQ status distribution and supplier response overview
 - Monthly RFQ volume
 - Purchase requisitions by vehicle model
 
@@ -100,7 +86,7 @@ Purchase orders are recorded in TRY and EUR (375 TRY and 172 EUR records respect
 - `purchase_order_items.actual_delivery_date` was generated for analytical practice. Delivery KPIs such as OTD and average delay are based on simulated delivery dates.
 - The field `line_total_try` is checked arithmetically against quantity multiplied by unit price. Its name alone does not prove that non-TRY purchase orders have been converted into TRY.
 - Supplier performance should be interpreted alongside the number of purchase order items. Suppliers with very small sample sizes may have unstable OTD percentages.
-- The purchase requisition item count and RFQ item count represent different process stages and should not be interpreted as a one-to-one conversion without further business rules.
+- Purchase requisition item count and RFQ item count represent different process stages and should not be interpreted as a one-to-one conversion without further business rules.
 
 ## Detailed Project Report
 
